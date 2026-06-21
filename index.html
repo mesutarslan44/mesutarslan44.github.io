@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mesut Arslan | Mobile & Full Stack Developer</title>
+    <meta name="description" content="Mesut Arslan - Mobil ve Full Stack Geliştirici, Health Tech Uygulamaları Oluşturucusu. Kura Çek, ProGonyometre ve diğer uygulamalar.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #030712;
+            --card-bg: rgba(17, 24, 39, 0.7);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --accent-purple: #a855f7;
+            --accent-blue: #3b82f6;
+            --accent-green: #10b981;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(168, 85, 247, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(59, 130, 246, 0.15) 0px, transparent 50%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 80px 24px;
+        }
+
+        /* Profile Header */
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .avatar-container {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 20px;
+        }
+
+        .avatar-glow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--accent-purple), var(--accent-blue));
+            filter: blur(10px);
+            opacity: 0.6;
+            animation: pulse 3s infinite alternate;
+        }
+
+        .avatar {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: #1f2937;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            background: linear-gradient(to right, #ffffff, #d1d5db);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--accent-purple);
+            font-weight: 500;
+            margin-bottom: 16px;
+            letter-spacing: 0.5px;
+        }
+
+        .tagline {
+            max-width: 600px;
+            margin: 0 auto;
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        /* Section Title */
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 32px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title::after {
+            content: '';
+            flex-grow: 1;
+            height: 1px;
+            background: linear-gradient(to right, rgba(255, 255, 255, 0.1), transparent);
+        }
+
+        /* App Grid */
+        .app-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 60px;
+        }
+
+        /* Glassmorphic Card */
+        .app-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 28px;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .app-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.03), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+
+        .app-card:hover::before {
+            transform: translateX(100%);
+        }
+
+        .app-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(168, 85, 247, 0.3);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4), 0 0 1px 1px rgba(168, 85, 247, 0.1);
+        }
+
+        .app-icon-wrapper {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .app-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #ffffff;
+        }
+
+        .app-description {
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+            margin-bottom: 24px;
+            flex-grow: 1;
+        }
+
+        .app-links {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-link {
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue));
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(168, 85, 247, 0.2);
+        }
+
+        .btn-primary:hover {
+            opacity: 0.95;
+            box-shadow: 0 4px 16px rgba(168, 85, 247, 0.3);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        /* Footer Section */
+        footer {
+            margin-top: 80px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 40px;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-bottom: 20px;
+        }
+
+        .contact-link {
+            color: var(--text-primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .contact-link:hover {
+            color: var(--accent-purple);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.5; }
+            100% { transform: scale(1.05); opacity: 0.7; }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 16px;
+            }
+            h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Profile Header -->
+        <header>
+            <div class="avatar-container">
+                <div class="avatar-glow"></div>
+                <div class="avatar">👨‍💻</div>
+            </div>
+            <h1>Mesut Arslan</h1>
+            <p class="subtitle">Mobile & Full Stack Developer</p>
+            <p class="tagline">Klinik ihtiyaçları, operasyonel sorunları ve kullanıcı deneyimini bir araya getirerek gerçek hayatta kullanılan dijital sağlık ve üretkenlik ürünleri tasarlıyorum.</p>
+        </header>
+
+        <!-- Apps Section -->
+        <main>
+            <h2 class="section-title">Uygulamalarım</h2>
+            <div class="app-grid">
+                
+                <!-- Kura Çek Card -->
+                <div class="app-card">
+                    <div>
+                        <div class="app-icon-wrapper">🎯</div>
+                        <h3 class="app-title">Kura Çek: Adil Seçim</h3>
+                        <p class="app-description">Hızlı, adil ve görsel olarak tatmin edici rastgele kura çekim işlemleri için geliştirilmiş pratik mobil çözüm.</p>
+                    </div>
+                    <div class="app-links">
+                        <span class="btn-link btn-primary">Google Play</span>
+                    </div>
+                </div>
+
+                <!-- ProGonyometre Card -->
+                <div class="app-card">
+                    <div>
+                        <div class="app-icon-wrapper">📐</div>
+                        <h3 class="app-title">ProGonyometre</h3>
+                        <p class="app-description">Fizyoterapistler ve ortopedistler için hastaların eklem hareket açıklıklarını (ROM) telefon sensörleri aracılığıyla hassas şekilde ölçen medikal mobil araç.</p>
+                    </div>
+                    <div class="app-links">
+                        <span class="btn-link btn-primary">Google Play</span>
+                    </div>
+                </div>
+
+                <!-- İçgörü Card -->
+                <div class="app-card">
+                    <div>
+                        <div class="app-icon-wrapper">👁️</div>
+                        <h3 class="app-title">İçgörü: Kişisel Gelişim</h3>
+                        <p class="app-description">Kullanıcıların günlük duygu durumlarını takip etmesini ve psikolojik farkındalık kazanmasını sağlayan interaktif kişisel gelişim uygulaması.</p>
+                    </div>
+                    <div class="app-links">
+                        <span class="btn-link btn-primary">Google Play</span>
+                    </div>
+                </div>
+
+                <!-- Leke Card -->
+                <div class="app-card">
+                    <div>
+                        <div class="app-icon-wrapper">✍️</div>
+                        <h3 class="app-title">Leke Günlük</h3>
+                        <p class="app-description">Cihazınızda tamamen yerel ve şifreli olarak çalışan, kullanıcı gizliliğine en üst düzeyde önem veren kişisel günlük uygulaması.</p>
+                    </div>
+                    <div class="app-links">
+                        <a href="./privacy/leke.html" class="btn-link btn-secondary">Gizlilik Politikası</a>
+                    </div>
+                </div>
+
+                <!-- Namaz Rehberi Card -->
+                <div class="app-card">
+                    <div>
+                        <div class="app-icon-wrapper">🕌</div>
+                        <h3 class="app-title">Kapsamlı Namaz Rehberi</h3>
+                        <p class="app-description">Kullanıcı dostu arayüzü ile namaz vakitlerini, duaları, sureleri ve dini rehberleri tek ekranda sunan kapsamlı mobil uygulama.</p>
+                    </div>
+                    <div class="app-links">
+                        <span class="btn-link btn-primary">Google Play</span>
+                    </div>
+                </div>
+
+                <!-- Smile Hero Card -->
+                <div class="app-card">
+                    <div>
+                        <div class="app-icon-wrapper">😁</div>
+                        <h3 class="app-title">Smile Hero</h3>
+                        <p class="app-description">Ağız ve diş sağlığını eğlenceli bir yolla takip etmeyi teşvik eden, diş fırçalama alışkanlığı kazandırma uygulaması.</p>
+                    </div>
+                    <div class="app-links">
+                        <span class="btn-link btn-primary">Google Play</span>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+        <!-- Footer / Contact Info -->
+        <footer>
+            <div class="contact-links">
+                <a href="mailto:mesutarslan.dev@gmail.com" class="contact-link">
+                    📧 mesutarslan.dev@gmail.com
+                </a>
+                <a href="https://github.com/mesutarslan44" target="_blank" rel="noopener noreferrer" class="contact-link">
+                    🐙 GitHub Profile
+                </a>
+            </div>
+            <p>&copy; 2026 Mesut Arslan. Tüm hakları saklıdır.</p>
+        </footer>
+    </div>
+</body>
+</html>
